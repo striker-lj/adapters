@@ -1,6 +1,6 @@
 # Oracle results of the ObligationBench adapter
 
-The oracle agent on all 240 tasks (`--split full`): 240 rewards of 1, no exceptions. Harbor 0.31.0, Docker, linux/amd64, 2026-12-27.
+The oracle agent on all 240 tasks (`--split full`): 240 rewards of 1, no exceptions. Harbor 0.31.0, Docker, linux/amd64, 2026-12-30.
 
 The oracle writes the reference obligations word for word. The verifier matches identical text without asking the judge, so no model was called in this run.
 
