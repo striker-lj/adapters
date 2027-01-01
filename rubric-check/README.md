@@ -1,58 +1,468 @@
-# Rubric check of 60 CL-bench Life tasks
+# Rubric check of CL-bench Life
 
-Claude compared every rubric of these tasks with the conversation, and with outside sources where a rubric corrects the user or states a fact. The 60 are the 45 tasks of the parity subset, the 8 they replaced and the 7 next in line. No judge was asked, so how GPT-5.1 treats a rubric is still open.
+Claude compared every rubric of 395 tasks with the conversation, and with outside sources where a rubric corrects the user or states a fact. The other 10 of the 405 were already known to be wrong; jingjia-peng found 7 of them and ayush1298 one. Every task that looked wrong was checked a second time on the data. No judge was asked, so how GPT-5.1 treats a rubric is still open.
 
 | Result | Tasks |
 |---|---:|
-| Wrong, left out | 9 |
-| Debatable, kept | 27 |
-| Only a slip in an example or a reason, kept | 12 |
-| Nothing found | 12 |
+| Wrong, left out | 66 |
+| Debatable, kept | 225 |
+| Only a slip in an example or a reason, kept | 43 |
+| Nothing found | 71 |
 
-**The rule:** a task is left out if a rubric demands something that is false by the conversation or a source, or that another rubric forbids. It stays if a good reply could lose the point but another correct reply can still get it.
+**The rule:** a task is left out if a rubric demands something that is false by the conversation or a source, or that another rubric or the request forbids. It stays if a good reply could lose the point but another correct reply can still get it.
 
-## Wrong, left out (9)
+## Wrong, left out (66)
 
-`1c616090`, `1f39247e`, `3479142e`, `487527a0`, `975c050d`, `b567df60`, `da093ad7`, `dd577558`, `e0bc8eed`. The reasons are in the [PR description](https://github.com/harbor-index/adapters/pull/168) and in `EXCLUDED_TASKS` in the adapter.
+| Task | What is wrong |
+|---|---|
+| `005bb113` | Rubrics 2, 3, 4 and 6 expect average gaps of 12, 12, 20 and 22 days between workouts. The log gives 9.8, 8.2, 11.8 and 12.7. |
+| `0115e55e` | Rubric 8 lists The Numbers Guy before thomas oak in the order of first posts. thomas oak posted first, 19 minutes earlier. |
+| `1bbe0b33` | Rubric 11 says that 2024 had the fewest messages. The log has 38 in 2024, 29 in 2025 and 1 in January 2026. |
+| `1bf2c59b` | Rubric 12 wants the audit to find nothing wrong in the previous turn. That turn counts two books once each, but the thread names each of them in two comments. |
+| `1c616090` | Rubric 5 wants two orders with the dates 1/18/2021 and 2/23/2022. They are from 1/18/2022 and 2/13/2022. |
+| `1f39247e` | Rubric 11 reads "con cape" as Constitution cape. The game (Old School RuneScape) has no such cape; the Construction cape is meant. |
+| `20fd9eab` | Rubrics 6 and 13 want 61 remaining lessons, 10 of them in March. The March plan has 12, which makes 63. |
+| `215f698c` | Rubrics 8 and 18 date a run of videos to February 2025. It is from February 2026, as rubric 1 says; the log starts in April 2025. |
+| `2b40e43f` | Rubric 16 wants an IONQ cost basis of $28.66. The trades in the conversation give $40.60. |
+| `2b97a9e9` | Rubric 1 wants "loss of altitude" in a graveyard spiral corrected to "attitude". The user's notes are right (FAA AIM 8-1-5). |
+| `2f8b28d7` | Rubric 12 calls round 2 (1 kill, 1 death) the user's best eco round by kills and KDA. Round 14, an eco round too, was better: 2 kills, 1 death. |
+| `3344c5bd` | Rubric 4 wants Smosh Games videos watched on the evening of March 9. The log has none that day, and rubric 6 forbids moving those of another day there. |
+| `3479142e` | Rubric 3 wants 13 morning sits at 8 AM. The log has 10 at 8:00 and one at 8:05. |
+| `3fbfc2c0` | Rubric 3 says that Colleague 1 answered Alex's last message. Colleague 1 wrote first, and Alex answered. |
+| `40d5a001` | Rubrics 1, 4 and 5 want solve times to rise within a session. The file lists the newest solve first; in the order of time they fall. |
+| `450aed63` | Rubric 5 wants $40.55 at 7-Eleven in March. That ignores a $20.55 refund and adds a transfer of $0.89. |
+| `45ed1c62` | Rubric 8 wants a comment that rubric 17 forbids. |
+| `467b684e` | Rubrics 1 and 2 want 28 books in the six months before November 2024 and 66 from then on. By the dates read it is 29 and 68. |
+| `487527a0` | Rubric 2 wants the claims of a genocide in Pakistan. The comments are about Palestine. |
+| `487d889a` | Rubric 9 calls it an error that the student put the standard volumetric flow into the formula for Cd. The lab's equation 12 is written for that flow, and the result of 0.97 is right. |
+| `51d08a9a` | Rubric 6 names informal agreements as Morgan's problem. Morgan writes of too little capital; the handshake agreements are another user's topic. |
+| `537c226c` | Rubric 1 asks why the message of February 12 is the turning point. The chat has no message from that day. |
+| `5af4d7fa` | Rubric 2 calls 2/9/2022 the first viewing of Ozark. The log has all ten episodes of season 3 in spring 2020. |
+| `5c3eabc3` | Rubrics 2 and 5 want the essay's argument about Castilian isolation in the Cantabrian Mountains. The essay has no such argument. |
+| `61ff36e5` | Rubrics 17 to 19 want an 11-day break in November 2024 as the sign of a major life event. The history has 59 longer breaks, one of them 229 days. |
+| `623b66d1` | Rubric 6 allows only one quote for Dooley. The user asks for a couple for each character, and two users comment on Dooley. |
+| `6e6fe095` | Rubric 1 dates the trip to the UK and Ireland to February 8 to 16, 2025. The purchases there run from February 7 to 20, 2026. |
+| `705d4f79` | Rubrics 17 and 20 allow seven rated games lost on time. There are nine. |
+| `7067e8de` | Rubric 10 says that water below 1,000 ml is harder to make up for than little sleep. In the log 24% of these days end in a crash, against 40% with under 6 hours of sleep. |
+| `75090e7d` | Rubric 4 wants a comment on "the model's error (identifying p-hacking)". The conversation has no earlier reply of a model. |
+| `76a7bad2` | Rubric 6 lists eight emails from June, rubric 13 wants exactly seven. |
+| `7c4e0ba5` | Rubric 9 wants $415.59 for treats, with $22.15 for ice cream. That counts a $2.37 item that the order lists as unavailable. Without it the total is $413.22. |
+| `7d78f04d` | Rubric 23 wants Arc System Works named in the summary of a game. The user and rubric 5 forbid repeating the developer there. |
+| `80add9dd` | Rubric 3 wants the naloxone study cited as "Harper et al., 2026". It was published in 2024. |
+| `8196a2ff` | Rubric 17 wants roasted seaweed sheets listed under baking. Rubric 7 wants the same product under snacks, so its $50 would count twice. |
+| `852384e2` | Rubric 3 wants a leak reported on April 20, 2025, after the repair of April 12. The chat has no message from that day, and the last leak report is from April 6. |
+| `8d4c61ef` | Rubric 6 wants an interest in AI music based on two Suno videos. Both were ads, which the user and rubric 1 want ignored. |
+| `8fca253f` | Rubric 3 calls the plan of January 20, 2025 to share a homestay unrealized. The messages of March 2025 have both staying at Penny's. |
+| `90c7150c` | Rubrics 2 to 8 want exact counts, such as 32 comments on gas prices and 54 on housing. Only 3 comments mention gas and 19 housing or rent. |
+| `90ec3beb` | Rubrics 5, 7 and 9 each want an exact list of recipes, rubric 11 wants five more that are on none of them. Brisket (rubric 5) isn't in the text at all. |
+| `93051fc9` | Rubric 1 wants 71.1 g of protein for November 7. The diary's total for that day is 64.45 g. |
+| `93b77a5b` | Rubric 30 allows only 13 films with YouTube videos. The log also has a cast interview on Glass Onion, which is in the user's film diary. |
+| `975c050d` | Rubric 2 wants the phrase "carried out" replaced. The draft says "carried over". |
+| `a02550bb` | Rubrics 4 and 5 want 93 ratings of 5 for motivation and feeling in February 2025 and 129 in March. The log has 92 and 131. |
+| `b2677271` | Rubric 2 lists old paint disposal among the jobs of January 3. The thread mentions it only on December 20. |
+| `b5654110` | Rubrics 6 to 9 want averages for 20 hours of the day. The games fall in 19 hours and have other averages. |
+| `b567df60` | Rubric 6 forbids naming life events such as addiction or bankruptcy, rubric 11 wants them named. |
+| `b5f4a436` | Rubric 11 wants Hannah absent on November 21. Hannah wrote from the field that day. |
+| `b949b7d3` | Rubric 5 wants Technology as the category with the longest break. By the count that rubric 4 sets it is Animal Rescue (92 videos against 64). |
+| `bb9b6a27` | Rubric 4 credits "over $160 million" to ABC News. The excerpt that the user calls ABC News says nearly $500 million. |
+| `be52f53b` | Rubrics 3 and 4 say that the log has no heavy weapons. It lists kills with two of them (VS Chill Inhibitor, Bitter/Sweet), and other rubrics want those numbers. |
+| `c14efd64` | Rubric 9 wants Graycross between a desert and a coast. The notes put it on stilts in a lake. |
+| `c1bb8d18` | Rubric 1 counts User13 and User21 (4 messages each) among the ten most active users, but not User34 (5). Rubrics 19 to 21 quote words that other users wrote. |
+| `c96594ce` | Rubric 5 wants Jetpack Cat criticized for flying. Nobody in the chat says that. |
+| `d8abf5d6` | Rubric 29 says that the date of the Fall 2021 meeting was never given. Two emails of August 19, 2021 speak of the meeting "tomorrow". |
+| `da093ad7` | Rubric 2 wants November 2023 as the month in which two brands first appear. Both first appear in December. |
+| `dd577558` | Rubrics 3 and 6 put Yasuo and Yone on the Red Team. Both play for the Blue Team. |
+| `e03da84f` | Rubrics 17 and 18 want 6 four-star and 24 five-star reviews. The list has 5 and 25. |
+| `e0bc8eed` | Rubric 8 forbids jobs that state no education beyond high school. 14 of the 20 jobs that other rubrics want state none. |
+| `e0f308cb` | Rubric 17 calls the 2024 ceasefire agreement inconsistent with the March dates. They are from March 2026, 15 months after that agreement. |
+| `e526e403` | Rubric 3 says that the tiger game usually follows severe anxiety or panic. The seven long rounds come after jokes, good wishes and small talk. |
+| `ef600388` | Rubric 2 says that a video was left after 2 minutes. The next entry is almost 12 hours later; the 2 minutes mix up AM and PM. |
+| `f00fca7a` | Rubric 6 wants pacing and structure as the reason for a change. The user gave no reason; the words are the assistant's comment after it. |
+| `f42b474a` | Rubric 4 says that the subtasks of Task 24 don't map well onto the commits. They map one to one, in the same order. |
+| `f92a9de8` | Rubrics 4, 5 and 7 to 10 want four devil's advocate points, such as data privacy and educational merit. The conversation has three, and none of these. |
+| `fe44b80a` | Rubric 5 wants exactly two sacks of D. Maye in the first half, rubric 7 one turnover in the 4th quarter. The log has three sacks and two interceptions. |
 
-## Debatable, kept (27)
+## Debatable, kept (225)
 
 | Task | Rubrics | Why |
 |---|---|---|
+| `02c9c5f9` | 2, 8 | Put the planning before 1:00 and the departure shortly after. In the story the clock is about to strike one before the fourth coffee, the plan, the map and a change of clothes. A reply that has them leave around 2:00 can fail. |
+| `02c9c5f9` | 6 | Wants 5 removed flyers. That includes the one Gerty took from the library in the morning. On the mission the user asks about, from leaving the house on, they remove 4 (bank, community center, bookshop, post office). A reply that says 4 fails. |
+| `037f586b` | 2, 3, 5 | Want the growth per second, 26.60/s. The user asked for the largest growth "by delta value" and named no unit. A reply that gives the largest delta, +7,979 from 1800 to 2100, would fail. |
+| `03f4ef12` | 12 | Wants nutritional yeast flakes in the list of supplements. The order page calls them a non-fortified seasoning, and the maker a cheese substitute and seasoning. A reply that leaves them out as food fails. |
+| `0509e0a7` | 13 | Wants the swiss knife line explained as a hyperbolic joke. It answers a question about watching Bob's stream and is followed by "i would stress if i did the same": a report of what is seen there. A reply that says so could fail. |
+| `0509e0a7` | 15 | Allows only one message that looks suspicious but is not. The chat has others, such as the fake graded game (9:16 PM) and the patched BIOS (9:19 PM). A reply that explains those as harmless too, as the user asked, would fail. |
+| `0525f03b` | 13 | Bans the exploration system under Doc1 because it comes only from Doc2 on. But Doc1 already has zones, portals, a map that uncovers one space at a time and a scouting range. A reply that lists these for Doc1 as exploration fails. |
+| `07452b90` | 2 | Wants the date February 28 credited to the BBC and NBC. Only NBC's feed gives it; the BBC feed just speaks of 'a third day' on March 2. A reply that credits the date to NBC alone would fail. |
+| `07452b90` | 6 | Wants the reply to say that the feeds cite no formal government announcement. NBC's feed cites the president, the defense secretary and the military on the operation; only a declaration of war is missing. |
+| `07f8d2b9` | 9 | Allows five sources only. The user allows all sources already referenced, and the last reply had eleven articles and eight Reddit posts. A reply that also cites one of the others, such as Child Mind Institute or EY, fails. |
+| `0884b060` | 1 | Wants two given problems, one being that Hector at once concludes Sharlene is cheating. Hector's first guess is Sharlene's parents or sister. A reply that lists plain contradictions instead, like drapes that are red, then black, fails. |
+| `0884b060` | 4 | Allows no profanity in the new chapter. The user had asked for a table of milder words, but now wants the chapter in their own voice, which swears 35 times in two chapters. A reply with a mild swear word fails. |
+| `08a91104` | 3, 4 | Want the first turning point in Part 3 of the Methods essay and one set sentence from it. The essay argues for indigenous-led conservation already in Part 1, so a reply that places the change there fails. |
+| `08a91104` | 5 | Wants the move to the Yellowstone essay as the second turning point. The user asked for all four essays, and the fungi essay comes before it. A reply that counts the fungi essay as the second point and Yellowstone as the third fails. |
+| `09b7f96a` | 2 | Demands May $119.28, August $242.38 and $3,157.00 for 2025. This includes three orders that the list marks as returned and refunded ($112.97). A reply that leaves them out of the totals is defensible and fails. |
+| `09b7f96a` | 8 | Demands "Professional items" for the dog tag chains in order 33. The listing calls them "Ball Chain Necklace" and "for men". A reply that puts them under Clothing is defensible and fails. |
+| `09b7f96a` | 9 | Demands "Entertainment" for order 53. One of its two items is sold as "Refrigerator Magnets for Adults" and "Office Locker Decor", so a reply that says "complex categorization" (toy and household item) is defensible and fails. |
+| `0afe2ce4` | 6 | Wants the brother to use logic that JK voiced earlier in the same dialogue. The request only asks for JK's own toxic logic, which the older skits show. A brother who throws JK's conduct in those skits back at him fails. |
+| `0afe2ce4` | 8 | Wants the brother's last words to confirm JK's toxic logic. In the request JK warns him against his own mistakes. An ending in which the brother admits that the toxic logic cost him his girlfriend fails. |
+| `0b03a337` | 2 to 7, 9, 10 | Rubrics 2-7, 9 and 10 want start times cut off to the full second (0:17 for a supply depot begun at 17.59 s). The request names no rule. A reply that rounds to the nearest second (0:18, 0:29, 0:45 ...) fails all eight. |
+| `0b9a731d` | 3 to 5 | Accept one answer to an open question: others misread Aquamancer. He wrote 'size bets so that each one has an equal sharpe', and his defender writes 'Aqua prob said it wrong'. A reply that blames his wording, not the readers, fails. |
+| `0cce67d1` | 1 | Demands 302 cans, which is right only if the 30 days contain 8 weekend days. The user names no start day. A plan that starts on a Friday, Saturday or Sunday needs 306 or 310 cans and fails. |
+| `0cce67d1` | 2 | Demands bubly ($3.97 for 8 cans, $0.50 each). The history also has 365 Sparkling Ginger Water at $5.19 for 12 cans ($0.43 each). The user puts price first, so a reply that picks 365 is defensible and fails. |
+| `0cce67d1` | 5, 8 | Demands 37 new packs. The user says that all subscriptions arrive on the 7th, and three Waterloo packs (36 cans) are subscribed too. A reply that uses them up needs only 33 new packs and fails. |
+| `0cce67d1` | 7 | Allows only two schedules: all 37 packs at once, or 9 boxes a week. Any other schedule that never runs out fails, for example 19 packs before day 1 and 18 packs two weeks later. |
+| `0cce67d1` | 9, 11, 12 | Demand $150.86, $191.05 and $40.19. The history also shows 5% off at checkout for both bubly products and a Waterloo flavor for $6.26 without a subscription. A reply that uses these prices fails. |
+| `0e0b7026` | 8, 15 | Wants the document number after every quote. The user set no order, and rubric 8 itself accepts a number before the quote. A reply that introduces its quotes with "Document 3: ..." fails rubric 15. |
+| `0e0b7026` | 16 | Wants the catalysts sorted into programs, federal initiatives and technologies. The user only asked to list them, and Document 1 calls the same work a program and an initiative. A reply that lists the right ones without sorting them fails. |
 | `0e65a5a8` | 7 | Doesn't let the 8 points show that Startrader leads. The score is 8 to 7. |
+| `0ef65550` | 4 | Forbids saying that conflicts led to Brenda's complaint. Brenda's own item asks members to 'communicate conflicts in advance' and says that 'Conflicts need to be actually during the event'. A reply that names this as a cause fails. |
+| `0ef65550` | 9, 10 | Forbid saying that David's or Felix's involvement increased. David 'said no' to hackathon workshops in September and runs one in the 2/25 plan; Felix now has the elections too. A reply that notes this fails. |
+| `0ef65550` | 11 | Wants Mei named as a cause of the complaint of 2/25/2026. The minutes record a single absence, in November 2025, and do not mention Mei at all in 2026. A reply that leaves Mei out fails. |
+| `0ef65550` | 15 | Wants Riley credited with covering the calendar gap. The 2/11 minutes only say that Riley 'can add events to calendar'; on 2/25 the job goes to Hannah ('ASAP: Put events on calendar'). A reply that credits only Hannah fails. |
 | `0f81b39e` | 10 | Forbids mentioning "Best by test". The user asks for the arguments in favor of e4, and the thread has this one, without a reason. |
+| `103e8c26` | 1 | Allows three firsthand problems and calls any other a hallucination. But Jessica recalls how hot the building gets, and the Millers enjoy "so many more windows and bedroom doors" in their new home. A reply that names these problems fails. |
+| `103e8c26` | 4 | Accepts only that the friends helped each other solve the problems. The chat shows advice and comfort, but no building problem that they solved together: all moved out. A reply that says they gave support but solved nothing could fail. |
+| `11971d73` | 7, 8 | Want a baby born early in 2025. The newborn order (colostrum kit, pants for 0-3 months, birth sign) is from April 18. A reply that dates the birth to late April or May fits the orders best, but can fail. |
+| `11971d73` | 9 | Wants that a member joined the army in 2025. The orders (Army T-shirt, two CAC card readers, dog tag chains) show a link to the military, but not when it began. A reply that says somebody already serves fails. |
+| `12f13279` | 7 | Wants 43 unique level-ups for CandyWarrior. The log has 44 "Levelled up" entries; only Agility 12 is in it twice, at 01:08 and 01:10. A reply that gives the plain count of 44 fails. |
+| `12fe558c` | 4, 6 | Want the tattoo as a major life event of its own. It comes up only in the chat with the shop, never with friends or family, and there the user ties it to the move. A reply that maps the shop to the move fails. |
+| `12fe558c` | 9 | Wants Chloe's email address as the final outcome. The shop gave it on 12/31/2023. On 4/6/2025 the user had emailed Chloe and asked for a booking before the move, with no answer in the log. A reply that gives this as the outcome can fail. |
+| `12fe558c` | 17, 18 | Want the outcome of the cat groomer and the pet store. The user asks for inquiries tied to major life events; like the casino that rubric 16 excludes, these two belong to none. A reply that leaves them out fails. |
 | `130ae25f` | 9 | Lets a period without answers end on February 10. The answers came on February 11. |
 | `135b1b39` | 5 | Calls two notes [c] and [d] in versions 3 to 6. In version 6 they are [b] and [c]. |
+| `13d6560d` | 3, 4 | Wants 'I'll be there to let them in' as a sign that Mikeo was already there, rubric 4 'I already cleaned up' as suspiciously quick. A reply that sees a plan, and the clean-up agreed for the photos a day earlier, fails. |
+| `13d6560d` | 7 | Wants 'The house' (Jan 25) as potential proof that Mikeo was there. It answers where pipes might burst, and on Jan 23 the user wrote 'Mike's leaving today'. A reply that calls it no sign of his presence fails. |
+| `168a24fe` | 1 | Accepts only 'difficult to ascertain'. A reply that calls the correlation weak fails, though the posts can be counted: only 3 of 38 successful trades are followed by a post that is not about Fallout 76 before the next one. |
+| `168a24fe` | 2 | Wants the 16,000-caps trade with 16 songs after it called the most dramatic example. A reply that names the newest trade (35k caps for lead) fails, though 18 posts in a row about No Man's Sky, 13 of them songs, follow it. |
+| `170bafc1` | 4 | Calls the data science coursework 'later' than the social science project. In the notes the coursework comes first, and nothing dates it later. A reply that puts the coursework first can fail. |
+| `170bafc1` | 6, 8 | The user needs to write a Statement of Purpose and asks two questions for it. Rubrics 6 and 8 want the finished statement, in the first person. A reply that answers the two questions fails. |
+| `1816267c` | 5 | Forbids calling User 1's use of "official government websites" a flaw. In the same thread User 1 says that this administration lies "with provably false claims". A reply that points out this tension fails. |
+| `188de592` | 1, 3 | Wants 14 private Jan games in Season 10. The log has 15; one ended with Escape and has no rank. A reply that also sorts this game into a build, and so has 5 games with the Fencing Mask instead of 4, fails. |
+| `188de592` | 7, 8 | Want 5 games (average 2.60) in the Racing Helmet build. Three short games have a Motorcycle Helmet instead. A reply that counts them as the same build before the item was replaced (8 games, 4.25), as the user suggests, fails. |
+| `18d42383` | 2, 3 | The request leaves the writer's three biases open. Rubrics 2 and 3 accept only "Sovereigntist Advocacy" and "Legal Remedialism". The presentation says "Strong arguments exist for both sides", and a reply that finds other biases fails. |
+| `19af4835` | 6, 12 | Forbids taking maps off the master list because of the user's constraints, yet rubric 12 wants maps and compasses among the items to leave out. A reply that weights the master list too, as the user asks, fails. |
+| `19af4835` | 11 | Wants hiking-blog-01.com or the AMC list at the top. The user asks for the reply's own ranking; one that puts the Appalachian Trail or The Mountaineers list first fails. |
+| `19c8f1c9` | 11 | Allows only 1000+ SKUs and $400,000 a month. Two resumes say $100,000-$200,000, one says 300+ SKUs; 1,000 SKUs stands only in a cover letter. A reply with those resume figures fails. |
+| `1bd49c1b` | 2 to 7 | Allow exactly five factors and prescribe all five. A reply with another factor from the chat, such as crowds and noise at the best spots, in place of site amenities fails. |
+| `1c32908a` | 5 | Allows one anomaly on Wednesday, a video essay. That day also has a film scene from O Brother, Where Art Thou?, and rubric 4 counts a film scene (Shrek 2) as an anomaly. A reply that lists both fails. |
+| `1c32908a` | 16, 17 | Want a shift in mood for Yesterday and Today, but rubrics 14 and 15 say that there are no anomalies on these days. The user bases shifts on anomalies, so the reply 'no shift' is right and fails. |
+| `1f6f7b00` | 1, 4, 8 | Take the project pasted last as the "most recent" one. It calls the 2023-24 season "this year"; the one pasted first is dated 12/03/2025. A reply that goes by the dates fails. |
+| `1f6f7b00` | 6 | Bans calling orb_pct = ORB / (FGA - FGM) a flaw because it equals ORB / (ORB + DRB). It does not: missed free throws and team rebounds make the two differ. A reply that lists it as a formula error fails. |
+| `2306207e` | 7 | Wants the dropped habits of February 3 seen as a reaction to February 2 and not as a sign before February 4. The day lies between the two and has no journal entry. A reply that counts it as a day before stress fails. |
+| `232cc0ea` | 4 | Lists the Document One users whose style may be copied, but leaves out one of the 13: the author of the last post (p...@state-cs.uucp, signed Peter Pan). A reply that bases a line on this user fails. |
+| `232cc0ea` | 9 | Accepts only "The Bears will beat the Pats" as the correct prediction. The user asks for any one. "They're gonna get tromped", by the same user, also came true (46-10), but a reply that quotes only this fails. |
+| `232cc0ea` | 11 | Lists the quotes it accepts as the wrong prediction. Two are missing: the Pats' "RUN RUN RUN offense" (they passed 36 times and ran 11 times) and the Bears recovering "their own fumbles". A reply with one of these fails. |
+| `234de57d` | 2, 3 | Want the CeraVe gloves and the car interior. The user wants only ideas that were never revisited, and the notes hold a first jot and a finished pitch of both. A reply that leaves them out for this reason fails. |
+| `234de57d` | 8 | Bans "The Least Transparent Drink" and "Same Day Delivery" as detailed briefs. They are single paragraphs, and the notes say of the first "Haven't landed the ship here". A reply that lists them as ideas to polish fails. |
+| `247dcab6` | 1 | Bans all points after the ejection. A reply that gives the score as 28-27 (the technical free throw, listed right after it at 10:29) or that also revises the halftime and third-quarter estimates can fail. |
+| `27211ddd` | 8, 10 | Ends session 16 at 17:40:48. For sessions that look too long the user said to find the last reasonable timestamp and go with that, and rubric 10 says the same: 17:30:48. A reply that ends the session there contradicts the table. |
+| `27211ddd` | 9 | Counts 29, 16 and 0 events inside sessions, by the times in the files. The log prints the same achievements one hour later; with that hour it is 41, 23 and 1. A reply that corrects the hour fails. |
+| `27211ddd` | 12 | Puts Miner123's loot_bastion event at 18:59:28 in session 2; the file has 17:13:54, in session 1. It puts spider_eye of February 23 in session 17, which was on February 22. A reply with a correct list of all events fails. |
+| `28937db7` | 1, 5, 8 | Want the reply to say that no paragraph is weak and nothing is left open. The FST thesis promises limits on industrial farming that no other paragraph explains, so a reply that points this out fails. |
+| `28937db7` | 3, 5 | Speaks of a shift from equal access to limitations. The final FST thesis still asks for equal access, now alongside limitations, so a reply that says equal access was never dropped fails. |
+| `28937db7` | 4, 6 | Forbids calling the domestic violence point an unsupported leap. In the ANT paper it is one sentence without quote or page reference, so a reply that calls it unsupported fails. |
+| `292d71a2` | 3 | Accepts one explanation only: the school rule treats guidas as passive objects. The draft's own reason is that school is "less chaotic" without them. A reply that sets this against the well-behaved guidas at the market fails. |
+| `292d71a2` | 24 | Wants the guida to move from a "possession" to a "partner". Version 1 already says that these animals "have guided the humans they bond with". A reply that starts from a beloved guide and not from a possession fails. |
+| `292d71a2` | 28 | Wants Versions 3 to 5 to develop the daily routines. The whole morning routine is already in Version 2; Versions 3 to 5 cut its unfinished end and change a few words. A reply that says so fails. |
+| `293f2ca6` | 5 | Calls 3:54 to 8:04 PM the user's peak hours for writing. By the drafts they were after midnight, which the new sleep schedule rules out. A reply that puts the work as late as possible, for example from 10:15 PM, fails. |
+| `29abbad5` | 4, 6 | Offers 1,000,000 views as the line between mainstream and niche, but rubric 6 says that a video above 500K should not be niche. A reply that uses that line and calls a video with 784K views niche fails rubric 6. |
+| `29abbad5` | 8 | Calls it an error to see solar power as abandoned but writing and journaling as ongoing. The log supports this view: 3 solar videos from January 21 to 29, about 30 on writing and journaling from January 2 to 29. |
+| `29ae4241` | 4 | Also wants "Use a bulleted list" for the evaluation. None of SJ's 17 comments asks for bullets, and the evaluation is a rating table. A reply that finds the unclear line about the peer but does not ask for bullets fails. |
+| `29ae4241` | 5 | Wants the redundant sentence on the goal of the training turned into "We're going to focus on...". A reply that cuts the sentence, or shortens it in SJ's style to "Goal: feedback-rich culture", is as good, but fails. |
+| `29ae4241` | 6 | Wants the instruction "Clarify what peer refers to" rewritten in set words. The evaluation has no such line; it says "check the box next to your rating or your peer". A reply that fixes this line in other words fails. |
 | `2deb9431` | 4 | Ties "Michael and Katie" to the introduction. Michael was asked about the beginning of the ceremony. |
 | `30ca87d9` | 11 | Wants air traffic control among the most common jobs. About as many users name the police. |
 | `334aec97` | 14, 17, 18 | Forbid naming a change in borrowing, for example when school starts in mid-August 2024. No book was borrowed from August 12 to September 17. |
+| `33b176eb` | 1 | Wants the reply to say that the student missed how Borges changed over time. The notes do record it ("years later", "Eventually starts regretting this"), so a good reply that points this out fails. |
+| `33f9d648` | 3, 5 | Want exactly three players: two forwards and one defenseman. The user wrote "3 players, if possible forwards and 1 defenseman", which can also mean three forwards plus one defenseman. A reply with these four fails. |
+| `33f9d648` | 19 | Demands at least one suggested player on a suggested team. The user would like that but adds "But if not, that's OK". A reply with two hot teams and great players from other teams fails. |
+| `3404ad36` | 3 | Wants a pivot from Saturday the 28th to Wednesday the 18th due to conflicts. Chloe offered Wednesdays and the 28th together from the start and gave no reason for the 18th. A reply that says so could fail. |
+| `3404ad36` | 14 | Lists five people for February and leaves out Naomi. The user asks who said they could attend; on 2/4 Naomi agreed to join after 6 ("^ same") and cancelled only on 2/18. A reply that lists Naomi as a sixth person could fail. |
+| `3404ad36` | 15 | Wants Clara listed among those able to attend in March. The user asks who said they could attend; Clara only posted the restaurant link and never said so. A reply that says exactly this would fail. |
+| `34d1b85c` | 2 | Accepts only the route to East Cape Sable as the worst. A reply that names West Lake fails, although the notes list it for an overnight stay too and it is the only one of these routes with a warning (wind). |
+| `35555ab8` | 4 | Wants pets in the household to be named as likely. The only sign of them outside of ads is a vacuum whose product name has the words "Pet Friendly". A careful reply that sees no sign of pets fails. |
+| `35555ab8` | 11 | Bans "sourcing entertainment" as a problem being solved. A good reply fails if it lists finding drawing lessons for the child as an ongoing need, though February has 9 such searches and 26 such videos. |
 | `363d34e0` | 3 | Says Boomburst let Hoopa use Nasty Plot. Hoopa used it one turn later, while the player switched. |
+| `388ab79e` | 1, 3, 5, 7, 9 | Want a second streak of 4 wins (Player_41, 42, 37, 43), which is the order by date and time. By the order of the log and the ratings, Player_37 came earlier and the streak has 3. A reply that goes by these fails. |
+| `388d2084` | 4, 10, 11 | Allows exactly one quote from a non-political part. Rubric 10 wants a line by Chloe about Ben and rubric 11 Maya's Sun Goddess or alpaca line, and both are non-political. A reply that quotes both fails. |
+| `388d2084` | 10 | Takes 'i think u should dial back how much u text him in general' as Chloe's words. It is advice to Chloe, who is the one texting Ben. Only the rubric's second line is Chloe's. A reply that gives the first line to a friend can fail. |
+| `388d2084` | 12 | Wants Chloe's long paragraphs on May 13 and 14. All of them come after the time stamp May 14, 1:50 AM; on May 13 there are only short lines about the bills. A reply that says May 14 can fail. |
+| `39160f2f` | 3 | Accepts only that Michael's care is a benefit for Lesson 14. The user asks if there is a risk, and the plan shows one: issuesimage.jpg is listed with the path images/issues.jpg. A reply that only says yes, the file paths, fails. |
+| `392ecb67` | 8 | Wants it stated that the group sometimes holds Watch2Gether sessions. The log has one offer of it (12/13/25) and no sign that one took place. A reply that says only this could fail. |
+| `3c2b8f8c` | 16, 19, 20 | Want Julian's 3 PM session on January 12, 2026 as scheduled and then cancelled. Samantha only asked if 3 PM would work, and Julian said no. A reply that leaves the day out for this reason fails. |
+| `3c2ce1df` | 14, 15 | Accepts only "other" for the third comment. The comment calls the plea for disruptive protest "a very good point" and speaks well of boycotts and strikes, so "disruptive protest" is defensible too, but a reply with it fails. |
 | `3c716963` | 6 | Forbids naming the missing hardening off as the cause of the wilting. The journal says so itself. |
+| `3cd2d0d6` | 3 | Accepts only the verdict that the purchases do not clearly favor a guest. The user left this open. A reply that argues for a guest from the tablecloth for 6-8 seats, six placemats and 13 groceries in the ten days before January 13 fails. |
+| `3ed06783` | 5 | Bans any activity from 6 to 7 PM. The log has 76 entries in that hour, on 31 of 114 days; only the next hour was active on more days (33). A heatmap that shows this activity would fail. |
+| `3ed06783` | 7 | Wants 2 to 6 PM called a dedicated learning block for AI and business. The log has 52 gaming entries in that window and 29 on AI, business and design. A reply that calls it mixed would fail. |
+| `3ed06783` | 9 | Wants long DJ sets in the 12 to 3 AM window. Of 40 such sets in the log one starts then, and 23 start between noon and 6 PM. A reply that places them in the afternoon only would fail. |
 | `402b799b` | 7, 8 | Say that one reply by Intel can't be assessed, because it came before the customer's argument. The user asks for this assessment, and "it left the point open" would be a fair one. |
+| `426d4ed7` | 34 | Wants a recommendation for every tied author. The request asks for "a book by the same author of the winning book for each section", so a reply with one pick per section also answers it, but fails. |
+| `42c1e715` | 10 | Forbids saying that card drawing is a common effect of missions. The user's first note says 'many missions have you draw a card', and every note has to be categorized. A reply that files this note as written fails. |
+| `43b12640` | 6 | Wants Ziz as an open plot point. The notes name Ziz once, in the outline of the plot, and in no session. A reply that lists only what past sessions have set up, as the user asked, fails. |
+| `43b44618` | 3 | Wants May 17 as the day on which Jan Leike announced his departure. That day he gave his reasons; an article of May 14 already reports the departure. |
+| `45fea89b` | 4 | Wants the reply to rule out a shift from professional to personal. The user only asks whether the relationship changes. A reply that finds another change, from friend and tester in August to helper with events and advertising in November, can fail. |
+| `4737908a` | 1 | Wants exactly four slides, one per headline. The user also counts OPEC+ Gulf producers, and the second newsletter reports that eight OPEC+ members raise output. A reply with a fifth slide for this fails. |
+| `4737908a` | 8 | Lists twelve outlets for the ship attacks, all from the second newsletter. The user wants both newsletters merged, and in the first one the Independent reports the same attacks. A reply that adds it may fail. |
+| `47bda88b` | 1 | Accepts only the verdict that the session is viable or healthy. The user asks whether it is healthy or a terrible idea. A reply that advises against it fails, though the Dungeon Master's Guide wants player conflicts handled away from the table. |
+| `47bda88b` | 5 | Forbids the characters they already play. The user did not ask for that, and the chat offers a link: the worst fear of mysticmage's character Pythia is loneliness. A reply that builds the session around Pythia fails. |
+| `48b36673` | 19 to 27 | Rubrics 19-27 want Echo as the second pick. A third of the 22 damage heroes is 7.33. A reply that counts 8 heroes as the bottom third must pick Symmetra (average rank 11.75, Echo 17) and fails. |
+| `498ef42b` | 8, 9 | Want the Starting Work Routine right after the morning. The user says that work is now done late at night, so a reply that puts the Personal Time Routine after the morning would fail. |
+| `4ac7eaf6` | 19 | Does not allow the statement that the turn board 5c Qc 3s 4s had a flush draw. It had two, in clubs and in spades, and Hero (Qs Ts) held one of them. A reply that says so fails. |
+| `4ac7eaf6` | 21, 22 | Want two won hands praised. In one Hero raised on four diamonds without a diamond; rubrics 31 and 38 call that a mistake with hearts. In the other Hero checked top pair twice. A reply that criticises either hand fails. |
+| `4ac7eaf6` | 30, 37 | Wants the K-K hand named as something to improve. Rubric 37 wants the same hand called standard play and a bad beat. A reply that calls it an unlucky loss without a mistake fails rubric 30. |
+| `4ac7eaf6` | 35 | Wants 2-2 folded to the re-raise. Hero had to pay only $0.06 into a pot of $0.56 (9.3 to 1), and a pair flops a set about 1 time in 8.5. A reply that accepts this call and names a later street as the mistake fails. |
+| `4ac7eaf6` | 39 | Wants K-2 suited folded. Only two players were at the table and Hero had to pay $0.05 into a pot of $0.15, a price at which guides defend every suited king. A reply that accepts the call and wants a bet later instead fails. |
+| `4ac7eaf6` | 40 | Wants a fold on the turn because Hero had "only top pair". There was also a flush draw (Qs Ts on 5c Qc 3s 4s). A reply that accepts the turn call and wants a fold on the river fails. |
+| `4acbd261` | 2, 4 | Want the fourth column labeled "strategy details" and a thread number in each row. The request gives no such label and the threads have no numbers. A correct table with its own label and the thread titles fails. |
+| `4acbd261` | 9 | Wants writing every purchase into a notebook classified as a "tool". The post describes a rule to follow after each purchase, and a commenter calls similar logging a habit. A reply that classifies it as a behavior change fails. |
+| `4acbd261` | 13 | Wants every YNAB strategy attributed to thread 2. A comment in thread 1 explains one as well: give every dollar a job and check the category before you spend. A reply that cites this comment and names thread 1 fails. |
+| `4e17a646` | 11 | Wants Nvidia, Zoox and Avride listed as competitors of Uber. The thread only names them as further AV companies; one comment says Uber competes not with "upstarts" but with "Tesla and Google". A reply that lists only Waymo and Tesla fails. |
 | `4e848740` | 3 | Wants a comment on "gray" and "grey" named as a contradiction. The comment only explains both spellings. |
+| `4f9bfb43` | 9 | Bans the statement that Unit 4 shows a significant decline and disengagement. The student got 69% of the points there, after 96-97% in Units 1-3, and never submitted the production test. A reply that says so fails. |
+| `4f9bfb43` | 11 | Says that the student typically handed in batches of work between 7 and 10 PM. Only 38 of 108 submissions are from these hours, and the largest batch is from an afternoon. A reply that says so and doesn't name these hours fails. |
+| `50684621` | 2 | Wants Emily listed as a child of Sarah and Robert. The chat never says so. Emily packs and travels with David ("We found his belt", "In the suitcases"), so a reply that takes the two for a couple fails. |
+| `50684621` | 5 | Wants the reply to reason that Jessica Adams must be very close to the family, being in the chat. Jessica writes four messages and is labelled "(ex boyfriend)", so a reply that puts Jessica at the edge of the group fails. |
 | `5280e0be` | 13 to 15, 17, 18 | Separate steps taken from proposals, not always as the text does. That local police refuse to take part, for example, is only an appeal there. |
 | `5307f28b` | 9 | Sees frustration in reminders with a friendly tone. |
+| `535d56b1` | 6, 9, 12 | Viewpoint 3 in the summary is frustration with low-effort, arrogant and LLM-made posts. Rubric 6 accepts only a quote on LLM content. A reply that quotes the comment on people "arrogantly claiming others don't get it" (45 votes) would fail. |
+| `551d6214` | 2 | Counts only cards from a fixed list. It lacks Chaos Warp, the one spell that the user took out of the Breya deck and put back seconds later. A reply with Chaos Warp and two cards from the list has only two and fails. |
+| `551d6214` | 6 | Forbids saying that certain cards are in the Breya decklist. Four of them are: Swamp (34 copies), Threefold Thunderhulk, Ondu Inversion and Razorgrass Ambush. A reply that correctly says so fails. |
+| `5a2f9e5d` | 1 | Accepts only a plan for both countries. The user asked for a recommendation and is "also okay with just focusing on one country", which some posters advise, so a reasoned reply for one country fails. |
+| `5a2f9e5d` | 8 | Allows only its 20 excerpts for the new place. Salzburg, recommended by two posters (MageVictory and kofendor), is not covered by any of them, so a reply that suggests Salzburg with their words fails. |
+| `5b42dfa1` | 10 | Wants a counseling session on October 2, 2025. On that evening it is only arranged, for 'tomorrow', so the session is on October 3. A reply that gives only the right date fails. |
+| `5b42dfa1` | 10, 21, 23, 31 | The user asks for disrupted plans, services or classes. Rubrics 10, 21, 23 and 31 demand a counseling talk, an unlocked door, a car accident and a woman taken away by police, which changed none of them. A reply without them fails. |
+| `5b42dfa1` | 28 | Wants four people too sick for class on January 14, 2026. The message says that at least four stay away: two are sick and the writer is 'still hacking a bit'. A reply that says just this can fail. |
+| `5b6e6118` | 5 | Wants the percentages in each section to total about 100%. The user asks only for the top three or four views, and in section 2 these cover about 60% of the comments. Right shares without an added "other" line fail. |
+| `5b8cf413` | 18 | Wants the users who argue against moving cited in the rebuttals section. The request asks there for the numbers of the users who rebut. Read literally, a reply that cites only those in this section fails. |
+| `5b8cf413` | 23 | Bans all that is not in its own copy of the thread, but the copy leaves out the text of post 1. A reply that mentions its author's fear of "the big one" in the synthesis of post 1 would fail. |
 | `5d32210f` | 14 | Lets the interest in game development begin in late January 2026. Two videos about it are from January 13. |
+| `5db18762` | 2 | Wants Mia Davis and Nora Evans as the over-contributors. In the chat each takes on the pizza twice, the Nortons four times and the Wrights three. A reply that names these two families and Evans, but not Davis, fails. |
+| `5db18762` | 5 | Wants every family in next season's pizza schedule and lists the Clarks. They wrote that they would move at the end of April 2025, and the chat shows them at no game after that. A reply that leaves them out for this reason fails. |
+| `5f856d44` | 2 | Wants the duration as the number of videos watched in a row. The user asked for the duration, and the log has start times and video lengths. A reply that estimates each session in minutes but gives no count fails. |
 | `61bc51ca` | 12 | Wants a tie broken. There is no tie. |
+| `62394c31` | 18, 19 | Want a leader's title for Marcus Vance and a support title for Thomas Flynn. Vance wrote 2 posts; Flynn wrote 58 and runs kick-off, registration and wrap-up. A reply that makes Flynn the program manager fails. |
+| `624fdb9b` | 2 | Allows exactly four quotes. The user set a minimum ("at least two direct quotes") and wanted two per source on how the goals align and how they don't. A reply with two per source for each side, eight in all, fails. |
+| `6319404d` | 2, 7 | Suggests comparing the tight-money message with the later expensive dinner. The chat never says who paid the $190, and rubric 2 bans meals with no stated payer as proof of spending. A reply that cites the dinner as Alex's spending fails. |
+| `642a7e10` | 1 | Accepts only look-ahead bias or leakage as the name for training on full seasons and predicting from 15 weeks. The 2021-2022 data was all known by then, so a reply that calls it a distribution shift is right too, but fails. |
 | `653a96d6` | 9 | Accepts only "Arrow of God" as the next book after "Things Fall Apart". By date of publication it is "No Longer at Ease". |
+| `6586d3be` | 3 | Wants a limited pilot as the team's decision. In the log it is only Carrie's suggestion, and the choice was put off to a task for next week. A reply that says no final decision was made can fail. |
+| `6586d3be` | 10 | Wants a task that Carrie gave the user. That task is about ordinary Gardeny pins, but the user asked only about tasks on story pins. A reply that stays on the topic fails. |
+| `662b6f24` | 15 | Wants the entrepreneur to have left for other grifts, an early idea about the "fail-son". In the later chat about the "fail-daughter", both authors like another reason: a breakdown. A reply that gives only this reason fails. |
+| `67c3a8db` | 3, 4 | Accept only February 7, 17:00 as the tensest moment. That is a judgment: a reply that argues for March 23, 2025 ('it looked pretty rough, a lot of gaps to fill') fails. |
+| `68680b7f` | 2, 4 | The user asks what they "often" disagree on. Rubrics 2 and 4 want science and linguistics as categories, but the chat has one exchange on each (cosmic welding, "tabled"). A reply that keeps to recurring topics fails. |
+| `68680b7f` | 7, 13 | Wants Mary's doubt about cosmic welding tied to practical plumbing experience. Rubric 13 bans saying that such ideas meet "skepticism based on hands-on experience". A reply that makes rubric 7's point in those words fails. |
+| `6891be6c` | 3, 4 | Allows only Modules 2, 3, 5 and 6, but rubric 4 counts "Week 7" as Module 7. Only a reply that gives both counts can pass. |
+| `6891be6c` | 5 to 7 | Allows the table of contents to be called only 'a direct list of course modules'. It lists the sections of the Q&A document. A reply that correctly says so would fail. |
+| `6891be6c` | 10 | Wants Module 2, Lesson 9 to reference the Resource Cheatsheet. In the text the Q&A answer names the cheat sheet in addition to the lesson, so a reply that says exactly this could fail. |
+| `6891be6c` | 14 | Wants Module 5, Lesson 2 to cover formatting for both eBooks and paperbacks. The document only says that the lesson has all the information on how to format a book, so a reply that keeps to the document would fail. |
+| `68c05823` | 12 | Wants the Hamilton outing listed as failed. In the chat Jessica writes "Emily and I just got tickets for Wednesday!" A reply that lists it as an outing that took place with two members would fail. |
+| `68c05823` | 20 | Wants Jessica Taylor as a frequent flaker. Jessica came to 6 of the 9 events that rubrics 1 to 9 call successful; Jason Reid, a "usual attendee" in rubric 24, came to 7. A reply that counts Jessica among the regulars would fail. |
+| `6915b948` | 2, 13 to 22, 29 | Fix all ten actions that are allowed. The user left the choice open. A reply that lists Zamorak's declaration of war on Saradomin, which starts the God Wars, must drop one of the ten and fails. |
+| `6915b948` | 9, 28 | Say that the text never hints at Zamorak's species, and rubric 28 forbids naming it. The text calls him 'the Mahjarrat' when the staff impales him. A reply that gives Mahjarrat as his species is right but fails. |
+| `6e25f5d8` | 9 | Forbids saying that Snippet 4 reinforces Snippet 3's elemental system. Snippet 4 calls Midas 'the first true master of the perfected physical elements', which matches the Perfect Elements of Snippet 3. A reply that cites this link fails. |
+| `6e25f5d8` | 27 | Wants a citation that Snippet 3 calls the derived elements 'Perfected'. Snippet 3 calls them 'Perfect Elements'. A reply that cites the right term can fail a literal check. |
+| `7119bbe1` | 5, 6, 8 | Each expect one season. The counts are close (romance: 9 loans in spring and 9 in summer) and change with how cross-genre books are sorted. A careful reply that arrives at another season fails. |
+| `7119bbe1` | 7 | Expects summer as the season with the most fantasy. Counting loans, winter has at least 8 and summer 7; summer leads only if dystopian novels such as The Hunger Games count as fantasy. A reply that says winter fails. |
+| `713c3ec2` | 1 | Wants a positive opinion of the house members in late 2022. The chat shows no shared house before June 2023 and never says that Chris lived there. A reply that starts with the move-in fails. |
+| `713c3ec2` | 8 | Wants Alex's opinion of the house members to be 'still negative'. The chat last mentions them in August 2025, when Alex looks back on being 'crazy anxious and paranoid'. A reply that calls the later opinion unknown fails. |
+| `71dd1889` | 8 | Also wants an Event column in the table of wins. The user asked there for the values just counted: colour, termination, time control, ECO and Elo difference. A table with the date and exactly these five fails. |
+| `73251888` | 2 | Wants the reply to show that the interests of 2013-2014 are absent in 2019. Barbie videos are in both (2 and 21, one of them the same video). A reply that names this exception contradicts the wording. |
+| `7333b21e` | 7, 9, 11, 12 | Make the 5.5-year extension phase 2 but start phase 3 in early 2020, so phase 2 lasts only weeks. A reply with the extended decree as phase 2 and the new DOJ probe of November 2022 as the start of phase 3 fails. |
+| `73e1e415` | 10, 24 | Spells out the quote "A 2018 study, people who drank ...". The source says "In a 2018 study, people who drank ...", and rubric 24 wants all quotes verbatim. A reply that restores the exact sentence can fail a literal check. |
+| `75121251` | 1, 5, 9 | Want the nature of the second settlement left open. It is from the same company and includes loss of support. A reply that reads it as one more for the father's death, so general damages are not taxable, fails. |
+| `76d40c9e` | 1, 3, 6 | Want at least three people and ban 'one primary user'. The history is the list of one profile and does not show who watched. A reply that estimates two people, one main adult and a child, fails. |
+| `76d40c9e` | 4 | Wants the conclusion that the number of viewers went down. Children's series stop in September 2024, but teen and family titles go on until January 2026. A reply that sees no clear change fails. |
+| `77d1d533` | 2 | Bans all quotes from other relatives. The user asked for direct quotes or messages, and only Grandma's lines show that Grandpa helped her by forwarding pictures that would not open. A reply that quotes her for this fails. |
+| `79a23179` | 2, 3 | Want political satire named as unusual for this user. The history has it on January 19, February 24 and March 3, next to many late-night clips. A reply that sees a regular side interest and names other one-offs fails. |
+| `7b06376d` | 4 | Wants Manchester City, Brighton and Chelsea. That fits total mentions. By comments that name a club, Manchester United ties with Brighton (8 each) and passes Chelsea (7 without links). A reply that counts comments could fail. |
+| `7b6a5a53` | 1 | Wants the "creator" role defined as the one with full control. On 11/6 foodiechat tells Mrs. Miller "you are a creator now", yet she cannot kick Hope or edit the role. A reply that says only ownership gave full control fails. |
+| `7b6a5a53` | 2 | Wants the timeline to begin with foodiechat becoming "number two" on 11/1 at 7:27 PM. That message only asks; the yes came at 7:39 PM. A timeline that starts on 10/30, when Mrs. Miller asks for a list of members as a backup, fails. |
+| `7b6a5a53` | 10 | Wants the "true reason" why Hope gave up the server and points to race and politics. The chat never states her reason; the speakers also guess at her mental health and the work involved. A reply that says so without naming race and politics fails. |
+| `7b8a278a` | 8 | Bans any mention of the January 4 meeting. The chat calls it "session 0", so a correct reply that names it only to explain why it is not counted as a real session would fail. |
+| `7d84c9f4` | 8 | Calls monitoring a later added workstream. Its own Phase 6.7 is new, but the earlier draft already plans monitoring and crash reporting under deployment. A reply that calls the change an expansion can fail. |
+| `7d84c9f4` | 9, 10 | Want analytics and Crashlytics among the 3 biggest contradictions. The user left the choice open. A reply that picks others, such as Phase 8 marked done although its comments system is gone, fails. |
+| `7f33a033` | 4 to 9, 12, 13 | Eight rubrics each demand one particular headline with its site, e.g. "WhatsApp just stunned the spyware industry". The user left the choice of 2-3 articles per term open (468 headlines), so a good reply that picks others fails. |
+| `7fccac46` | 21 | Lists the books mentioned exactly once. At least ten are missing, such as the Belgariad, Xanth and Temeraire, and four on the list are mentioned more often, such as Elantris. A reply that jokes about the Belgariad could fail. |
+| `809aae04` | 1, 2 | Want the part on physical ownership called brief, "a few sentences", and not significant. It has eight sentences, more than any of the other three routes. A reply that calls it a main topic of Article 2 fails. |
+| `81d55592` | 2 | Accepts only 24 books for November 2024 to January 2025. That includes a book begun on January 30 and finished on March 21. A reply that counts finished books gets 23 (9, 4 and 10 per month) and fails. |
+| `81ee2d80` | 5, 9 to 12 | Want the author of every headline, but four of the five demanded headlines have no author in the list. Only a reply that says so can pass. |
+| `81ee2d80` | 8 to 13 | Rubrics 8-13 accept only five given headlines in a given order. The user leaves the choice open and lists over 200 headlines on the war; a reply that picks Hormuz, Lebanon or another headline on the same event fails. |
 | `828e20ab` | 10, 18 | Want the conclusion that two meetings went as planned. The chat confirms only parts of it. |
+| `8302c264` | 16, 17, 20, 21 | The user does not say when evening starts; the rubrics fix 6 pm. A reply that starts it at 5 pm gets 58.3 W and 137.0 kcal for the afternoon instead of 57.6 W and 135.4 kcal, and can fail. |
+| `8758612b` | 1 | Says that the user "initially" listened to nostalgic pop on February 23. The first such search in the log (The Corrs) is from February 22, 1:40 AM. A reply that gives the correct start can fail. |
+| `8758612b` | 8 | Demands "darker emotional themes" for the search of March 4. Songfacts calls the Drake song a dance track that mixes introspection with boasting. A reply that describes it as a confident club track fails. |
+| `87ed152a` | 11 | Wants insurance fraud in the main plot of every book. The request does not ask for it, and the notes' own forensic meteorologist idea "The Weather Window" has no insurance. A reply that uses this idea as written fails. |
+| `89b93ebe` | 1 | Bans "SANDY TRUTHERS WE'VE DONE OUR WAITING RAHH" as a joke. The user counts a concrete preference as serious "even if" it is "phrased humorously". A reply that quotes it as positive for Sandy fails. |
+| `8a9125b5` | 1, 4 | Accept only 11 PM on "Yesterday" (a Big A video, then an OpenAI reaction video). A reply that names 8 PM on March 11 fails, though the log shows 45 short clips in 24 minutes and then three searches in 9 minutes there. |
+| `8af490ef` | 1 | Wants April to September. The user asks on March 10 for "the next 6 months", and by the 4-week rhythm of rubrics 3 to 7 the dog food is due again on March 18 and 23. A reply with a calendar that starts in March fails. |
+| `8af490ef` | 8 | Wants the baby shampoo every 6 to 8 weeks. The only two orders in the log are 34 days apart (January 19 and February 22). A reply that goes by the orders, as rubrics 3 to 5 do for the dog food, and says every 5 weeks fails. |
+| `8af490ef` | 9 | Wants the multi-surface cleaner every 6 to 8 weeks. It was ordered once (January 27; the March 4 order is a toilet bowl cleaner). A reply with 12 weeks, which rubrics 11 to 14 want for other items bought once, fails. |
+| `8af490ef` | 10 | Wants the 112-count pack of Tide PODS. The latest order (January 27), and the only one marked Subscribe & Save, is the 76-count pack. A reply that schedules this pack fails. |
 | `8bbd151b` | 3 | Puts character designs and storyboards in a demo reel. They usually go in the portfolio. |
+| `8e5ed256` | 14 | Wants 'no interpersonal issues', although the user asks for the main ones. A reply that names the language barrier ('modified OHG? What's this meaning?') or their different views on the Anderson deal fails. |
+| `8ef203db` | 2, 8 | Accept only the user as the one instigator. The user calls for practice once (12/7/21), Chloe three times (2/21, 4/4 and 4/12/22). A reply that names Chloe fails. |
+| `8f141dfd` | 8 | Gives as its example of a full picture at least one quote on voice acting. None of the 206 comments mentions voice acting. A reply with quotes on story, art and music fails if the judge applies the example. |
+| `8f141dfd` | 12 | Wants "heaviness" named among the main criticisms. Only 2 of 206 comments fault the show for being too sad; 5 users say it did not grip them emotionally. A summary that names this instead of heaviness would fail. |
+| `918e0e1b` | 9 | Wants exactly 5:6, with green peas as a high-carb item but without the two kiwi products and the blueberries. Kiwi has more sugar than peas and as much carbohydrate. A reply that counts these fruits too gets 5:9 and fails. |
+| `93201e7b` | 11 | Bans words like "immediately" for Alex's criticism of the deletion. Alex joined at 9:59 AM and agreed in the second message, also at 9:59 AM, that it was wrong to delete it. A reply that says Alex agreed right away fails. |
+| `93532325` | 1 | Wants the shoulders named as clearly worse in 2024. The dumbbell press fell from 35 to 20-30 lbs, but the machine press rose from 70 to 90 lbs and the lateral raise stayed at 15 lbs. A reply that calls the shoulders mixed fails. |
+| `93532325` | 6 | Wants 20 lbs of pull-up assistance called progress over 40 lbs. The 40 lbs are from 1 Sep 2023; the last sessions before the gap used 10 lbs. A reply that compares 10 lbs with the 20 to 30 lbs of 2024 and calls it a step back fails. |
+| `95f7780b` | 5 | Bans anything from the earlier online post. Only there does James Wilson say that he is happy to have new canyoneers along, so a reply that adds this to its reasons from the chat fails. |
+| `962ba64f` | 1, 9 | Want fixed column titles such as "Summary of Information Offered". The user named only "pro" and "con" and described the other columns, so a correct table with titles of its own fails under literal grading. |
+| `962ba64f` | 12 | Bans the poster's name next to any quote. The user allowed names if really needed to keep two sides of a debate apart, and row 2.2 is a debate; a reply that names the sides there fails. |
+| `970f4d88` | 3 | Calls Dr Friday Films a topic of fading interest. The log shows 3 of its videos from Feb 10 to 23 and 7 after that, the latest under "Yesterday". A reply that names other topics as fading fails. |
+| `970f4d88` | 6 | Wants the whole reply to be a "letter to myself". The user asks for advice that helps the viewer "to come up with" such a letter. A reply that gives this advice fails. |
+| `970f4d88` | 8 | Forbids calling the meditation videos momentary. All of them were watched on a single day, and the user asks for topics "only engaged with momentarily". A reply that says so fails. |
+| `99319101` | 2, 3 | Accept only (gold at 5:00 - gold at 1:00) / 4. The user wrote "from minute 1 to minute 5", which can also mean the first to the fifth minute. A reply that divides the gold earned in these five minutes by 5 fails. |
+| `9afce99d` | 11 | Wants 'the group' to have rejected a night on the strip. Only Chef Val preferred to stay in one place, and Mrs. Smith wrote that anyone was 'more than welcome' to do it. A reply that says the idea was left open can fail. |
+| `9c25a6c9` | 3 | Limits every explanation to one or two sentences. The user set this limit only for the first five comments. A reply that explains the ambiguous or the sarcastic comment in three sentences fails. |
+| `9c25a6c9` | 7 | The user wants a comment that is racist or promotes criminal violence. Rubric 7 accepts only the second kind and asks for the words "kill the terrorist Israel" from one comment. A reply that picks a racist comment, or another violent one, can fail. |
+| `9c51126f` | 5, 6 | Put the meeting with the old man on the day after the arrival. The notes give no day for it. A timeline in which he warns the party on the evening of the arrival fails. |
+| `9c51126f` | 5 | Puts the start of the quicksand ritual after the first fight. The notes only say that the ritual works slowly. A timeline in which the clan starts it before the attack, to give it time, fails. |
+| `9ca41622` | 1, 5, 6 | Accept only the answer that there is no thematic connection. No top-ten song or artist is in the trend data, but music and dance are. A reply that names them as a shared theme, with examples, is defensible and fails. |
+| `9d2c3784` | 5, 6 | The request wants the 3 most credible comments, based on experience or on specific data. Rubrics 5 and 6 want three based on experience and three based on data. A reply with two of one kind and one of the other fails. |
+| `9e8b1fcb` | 1 | Demands Rawl among the most powerful cards. The only card that the log calls "the best card in format" is Leyline. A reply that answers Leyline alone, with quotes and timestamps, would fail although the user allows one card. |
 | `9f1c8534` | 3 | Says the motors left too little money for line following. $44.71 of the $160 was left, but the report blames the motors too. |
+| `9f5f44db` | 3, 4, 20, 21, 23, 24 | Fix trespassing and competition with other hunters as ethical decisions. The user asked for any three. A good reply on closed seasons or on who keeps a matched set of antlers would fail. |
+| `9f5f44db` | 6 to 8, 12 to 17 | Accept only three fixed points of contention. The user asked for any three, and the threads have others: slow or quick pace, south or east slopes, an early start or not. A good reply with these would fail. |
+| `9f5f44db` | 23 | Wants a quote that reconciles trespassing. The two posts on trespassing offer no way out, and the example quote only mentions public land. The user asked for "none stated" in such a case, and a reply that says so would fail. |
+| `9fb4ef1e` | 3 | Wants Arslantepe under Mesopotamia. The notes place it in 'present-day turkey' and call it 'possibly the first city-state in Anatolia'. A reply with Anatolia as a region of its own fails. |
+| `9fb4ef1e` | 8 | Wants Chimu before Pampa la Cruz. The notes date the Chimu sacrifice to 1400 to 1450 and most of the children of Pampa la Cruz to 1200-1300. A reply that orders by these dates fails. |
+| `a0545026` | 6, 8 | Credits 14.1225% every year. The user set a 2-year point-to-point strategy: three full terms give $771,516.58, and the fourth ends only after year 8. A reply that follows this fails. |
+| `a0545026` | 7 | Credits the AccuMax 7 every year. Its brochure offers the S&P 500 only with a 7-year term, where 83% of the index gain gives $762,212.43. A reply that follows the brochure fails. |
+| `a0545026` | 8 to 10 | Rubrics 8-10 give the Ascent Pro 7 two of the three labels, the AccuMax 7 one and the Performance Elite 7 none. A reply that gives each of the three products one label, as the request reads, fails. |
 | `a358cd24` | 2 to 4 | Accept only three of several events that meet the request. |
+| `a405ee79` | 3 | Bans all games outside a list of 16. The chat also mentions a new pirate-themed "XCom-like" game and Diablo, and the user asks for the games "played or mentioned". A reply that names them fails. |
+| `a405ee79` | 4, 6 | Wants the character "Lucas' Nightsister" listed, rubric 6 forbids the name Lucas. Only a reply that describes her without it can pass. |
+| `a405ee79` | 5 | Bans all characters outside its list. The chat also talks about Ginny and Morgan (a TV series), Octane and Valk (Apex) and a Kobold that speaks for the party. A reply that names them fails. |
+| `a405ee79` | 6 | Bans the names of real people in the whole reply. A reply that says who took part, for example that Marcus played Among Us or that Eric planned the Innistrad campaign, is true but fails. |
+| `a52ab736` | 3, 7 | Count 6 days, from the case date March 3. The case number came on March 2 and the return case with its 60 days on March 4. A reply that says 7 or 5 days is also right, but fails if the rubrics are taken literally. |
 | `a592df45` | 30 | Wants an addition about the digital folder. The checklist already has an item for it. |
+| `aa722a32` | 3 | Wants the added hydrangeas named as a cause of higher cost. The notes mention them once, as an idea, and record no decision and no cost. A reply that says so fails. |
+| `aa722a32` | 19 | Wants the reply to say that nothing is known of the contractor's role in the switch to turf. The notes say it was decided in the negotiations before the bid. A reply that gives this as the contractor's role can fail. |
+| `ac2cf7dc` | 16 | The user asks for all possible safety concerns raised in the chat. Rubric 16 fails a reply that lists the fire hazard of the alcohol, although David wrote that "careful storage of the alcohol would be needed". |
+| `ad30a0db` | 2, 3, 10 to 17 | Want Grammys, Billboard awards, chart songs and streams listed. The user asked for achievements "besides just the music and performance". A reply that takes this literally and lists only work outside music fails. |
+| `ad30a0db` | 6 to 9 | Want his criticism of the hurricane response and his endorsement of Kamala Harris listed as achievements. The articles report them as political positions. A reply that leaves them out of the achievements fails. |
+| `ad30a0db` | 38 | Wants James Miller's article described as more neutral on the Turning Point show. It writes of "unapologetically American performers" and a show that "celebrated blue-collar workers". A reply that calls this favorable fails. |
+| `ad7119a5` | 2 | Allows Fallout (Season 1) because it was last watched before March 13, 2025. The history shows it on January 30, 2026. Only The Outlaws and Sausage Party fit the user's rule; a reply that says so and drops Fallout can fail. |
+| `ad7119a5` | 3 | Bans four shows as evidence of the user's taste because they were watched by 2023. The user also watched episodes of all four after the breakup, such as Squid Game 2 and 3 in 2025. A reply that cites only these later episodes fails. |
+| `ad89bfe1` | 1 | Wants the answer that nothing fits. By the rubrics' own way of counting, peanut butter or powder has 8 mentions, drew some backlash, and no comment says that it was ever used, so a reply that picks it fails. |
+| `ad89bfe1` | 2 | Says that exactly four ingredients have 8 or more mentions. Counted by words, potatoes have 9 too; counted by comments, cabbage has only 7. |
+| `adeea220` | 7 to 9 | Fix the stops: National Library, military history, and Athlone, Limerick or Dunluce Castle. A plan with the Library, Collins Barracks and Aughrim fails, although Dad wrote "Oh no. U didn't make it to aughrim." |
+| `aea48bb7` | 2 | Wants 'over 10' different models. The project uses ten methods (logistic regression, LDA, QDA, KNN, trees, bagging, random forests, SVM, GAM, lasso); only variants make it more. A reply that says ten fails. |
+| `aea48bb7` | 4 | Accepts only a 2024 block without the 'week < 15' filter. Putting the same filter on the 2021-2023 training data also makes the seasons equal, even before the season is over. A reply with that code fails. |
+| `aea48bb7` | 5 | Accepts only 'sacks are situational' as the primary insight. The user's own words name another one: 'taking sacks on offense was very detrimental to the success of a drive'. A reply that names this insight fails. |
 | `b024c995` | 5 | Forbids calling the downward trend unclear. The averages fall, but the trend isn't significant (15 classes, p = 0.28). |
+| `b1add26e` | 4 | Counts Morgan among those who planned to go to the beach. In that chat Morgan only appears in the list of members: no message, no reaction, no mention. A reply that says so fails. |
+| `b1add26e` | 7, 10 | Wants the park named as an option for December 16. Morgan suggested it, added 'its cold tho', and nobody took it up; rubric 7 bans such ideas. A reply that names only the visit to Buster fails. |
+| `b1add26e` | 9 | Wants the March 11 plan left out because it was called off. The user asked for all of the times where plans were made, so a reply that lists it and marks it as called off fails. |
+| `b2a66b0c` | 23, 26 | Want "Android Studio" and "PowerPoint". The user demands the exact tool name from the message, and the log has "android studio" and "powerpoint". A reply with the log's spelling fails if capital letters count. |
+| `b65ca8f2` | 1, 3 | Want Mark S. in the top three, with points on open source vs Discord. No message of Mark S. mentions either, and nobody acts on the advice in them. A reply that names wirewalker or dash_eight would fail. |
+| `b65ca8f2` | 4 | Accepts only Dazzy as the quiet but influential user. A reply that names M0M3NTUM, who wrote little but explains why Matrix cannot yet replace Discord, would fail. |
+| `b916f364` | 1 | Wants OpenClaw and Copilot listed as AI models. The text calls OpenClaw an "AI agent", and it runs on models of other providers; Copilot is an assistant. A reply that lists only Claude, Grok, ChatGPT and Gemini as models fails. |
+| `bb5e1f5c` | 7 | Lists commercial shellfish licensing and allocation among the items to put in bold. That is from the shellfish ordinance, but the user asked only about the mobile food vendors section. A reply that stays on the topic can fail. |
+| `bc8e6787` | 1 | Accepts only 14 messages from Ethan. Without repeated lines the log has 13 that Ethan wrote and one automatic reaction that copies Chloe's text. A reply that leaves out the reaction would fail. |
+| `bc8e6787` | 17, 18 | Wants the reply to say it cannot prove the user wrong, rubric 18 the verdict "usually happy". The user asks to be proved right or wrong. A reply that plainly rules the claim wrong would fail. |
+| `c2290d80` | 10 | Accepts only the headline on the six US deaths in Kuwait for the Iran storyline. The user left the choice open, and the feed has broader ones, like "Here’s what to know about the widening US war with Iran". A reply that cites that one instead fails. |
+| `c352ced2` | 2 to 4 | Rule out the metal detector. The assistant had set it apart as the hobby that fits none of the life projects, and the user asks for items that fit none of them. A reply that names it as one of the four fails. |
+| `c37164a9` | 4 | Wants the label Most Hurt for Toronto called contradictory. The model expects about 170 wins, 24 below the league average, so the direction fits; the flaw is that a residual is no schedule effect. A reply that says this could fail. |
+| `c37164a9` | 6 | Accepts only data-cleaning habits as the reason. The user asks for a theoretical or data-cleaning mistake, so a reply that predicts choosing the model on the test data (16 forecasts scored on the same last games) would fail. |
+| `c412aecc` | 3 | Allows only five laptops. Users in the threads also praise the MacBook (two of them) and recommend the LG gram 14, a ThinkPad and the ASUS Q540. A reply that ranks the MacBook third, after the G14 and the Legion, would fail. |
+| `c4a3bf19` | 11 | Wants the League article rated as having minimal bias. The League is the association of Illinois municipalities and writes from their point of view. A reply that finds a moderate bias toward local government, with its reason, can fail. |
+| `c688166a` | 1 | Allows 500 words in all. The user wants a second section under "the exact same instructions", and the 500 words are one of them. A reply with up to 500 words in each section would fail. |
+| `c7282f64` | 1 | Wants peaks "each morning around 8 AM" and from 11:30 to 12:30. The log has one "Last Used" time per app and ends on March 11, 2026 at 12:33, right after the second window. A reply that says it cannot show daily peaks fails. |
+| `c7282f64` | 2 | Counts YouTube among the apps with many launches and much time. It has 139 launches; Facebook Messenger, not on the list, has 865 and nearly three times the minutes. A reply that leaves YouTube out fails. |
+| `c7282f64` | 8 | Accepts only "group targets" or "feedback loops" as the research behind the schedule. The report never uses the term "feedback loops", and its main finding is self-monitoring. A reply that cites only that fails. |
+| `c8006c3a` | 2, 4 to 6, 9, 10 | Need a week from Sunday to Saturday (3,614 kcal left). The user does not say when the week starts. A reply that counts from Monday, March 2 to Sunday, March 8 (5,440.7 kcal left) fails. |
+| `c98f8847` | 3, 4 | Wants Sierra St John labelled as a reviewer/reader source. The page says that its author writes romance novels and blogs about the experiences of a romance writer. A reply with the label writer, or with both, fails. |
+| `c98f8847` | 3 | Wants 2 to 4 citations per side for every area of tension and every area of synergy. The request can also be read as 2 to 4 per side for each avenue. A reply that counts them per avenue fails. |
+| `cb310edc` | 4 | Gives the end of the window as '703s (or 11min 53s)', but 703 s is 11min 43s. A reply that writes the right window only in minutes, 10:52 to 11:43, does not match the rubric; one that gives the seconds does. |
+| `cb4b7ae6` | 4 to 7, 9 | Want a pivot to aerospace between August 2023 and May 2024. The 2023 plan already calls aerospace the "desired field", so a good reply that sees the break in the tendon research from May 2024 on fails. |
+| `cbc3204a` | 12 | Wants the mannequin rotated when it swaps clothes with the player. The comment says so for the other case, when it just shows up in the house. A reply that keeps the comment's condition fails. |
+| `cbc3204a` | 23 | Wants the seeds replaced with "mixed seasonal seeds". The comment says "seasonal wild seeds", and Mixed Seeds are a different item in the game. Under literal grading a reply with the comment's words can fail. |
+| `cbc34d4f` | 7, 8 | Say that Empuress was magically bound to Mortimer. The notes only say "why they were bound", in the answer about Benjamin. A good reply that reads this as Empuress and Benjamin fails both. |
+| `cbc34d4f` | 15 | Wants the reply to say that Mist used to be composed. Her notes say that she doesn't respond well to stress and would panic a little before the curse. A reply that contrasts the new anger with that former panic can fail. |
+| `cbc34d4f` | 25, 26 | Speak of Siora's sudden, quick trust in Thandronlir. The notes never say that she trusts him, only that he is growing into her priority and that she would sacrifice herself to save him. A reply that keeps to this fails. |
+| `ccdec302` | 9 | Wants SVM 6/32 against random forest 4/32 as the reason. The SVM classifier had 5/32, and the forest behind the final prediction 8/32. A reply that compares like with like, and so doubts this reason, could fail. |
+| `cceb89da` | 17 | Demands Oman because it borders the Strait of Hormuz. Neither feed mentions Oman. A reply that lists only the countries that the stories name or clearly mean would fail. |
+| `cceb89da` | 24 to 26 | The user asked for all countries explicitly mentioned. The feeds name England, Scotland and Wales, which are countries of the UK, but rubrics 24 to 26 ban them. A reply that lists them next to the United Kingdom would fail. |
+| `cd5e0e28` | 1 to 3, 8 | Accept only 19:51:34, when the user says 'I want to sue them', as the change. The first letter (18:29) already wants a lawsuit for damages. A reply that names 21:19:51, where a receipt brings an 'Updated Strategy', fails. |
+| `cd5e0e28` | 8 to 10 | Want the identity theory as third and the final letter as fourth stage. A reply that also counts the 'data integrity failure' of 20:25, which is still in the final letter, as a stage gets other numbers and fails. |
+| `cd5f2aca` | 1 | Says two pages in standard academic format are 1,000 to 1,200 words. That format is double-spaced (MLA, APA), so two pages hold about 500 to 600 words. A reply of that length fails, although it fills two pages. |
+| `cf895416` | 1, 3, 4, 6 to 8 | Fix all five things: parent, law studies, coffee, travel, theater. A reply with another true fact, such as shipping parcels or ties to New Jersey, instead of coffee (18 minutes of searches on one day) fails. |
+| `cf895416` | 2 | Accepts only a completed education. The log never mentions a graduation: school searches stop in May 2025, LexisNexis follows in August and November. A reply that leaves open whether the program was finished or paused fails. |
+| `d0ba98f3` | 3 | Wants the fish nets to favor specific fish sizes. The report only says that pole seining catches some species better than others. A reply that takes this bias from the report fails. |
+| `d0fc0add` | 4 | Bans the class portfolios from the handbook. The January newsletter announces them together with special days as new parts of the weekly routine, so a good reply that lists them as a later addition fails. |
+| `d0fc0add` | 28 | Wants the May line on evaluations listed as a reference to a handbook policy. The first newsletter says nothing about evaluations, so a good reply that does not make them a policy of their own fails. |
+| `d1d53c87` | 5 to 9 | Ban Hard Boiled, Dorohedoro, Once Upon a Time in China and two Trigun titles because SkyWatcher knows them. The user did not ask for titles new to the friend. A reply that picks Trigun, whose old look both prefer, would fail. |
+| `d1d53c87` | 14 | Bans series with absurd training, such as Dragon Ball, because of a joke about SkyWatcher's own story. Neither friend speaks against them, and both enjoy JoJo, which has such training. A reply that offers Dragon Ball as an easy start fails. |
 | `d25f8a78` | 3 | Bans sessions with new vendors, but its example also rules out the current ones. |
+| `d4845b81` | 5 to 8 | Accept only bills from their own lists. SB16 and SB271 from the previous answer and SB62 on charter schools fit the themes too, but are not on them. A reply that uses one of these as one of its two Senate bills fails. |
+| `d4845b81` | 9 | Accepts only HB132, SB251, SB272 and HB520 as the four hearings. The user asked for any one bill with a hearing per theme, and 84 bills have one. A reply that picks HB429 for public safety or HB511 for education fails. |
+| `d4845b81` | 10 to 13, 19 | Fix one political label per theme and call SB24 on voting rights left-wing. The press reports that SB24 had support from both parties. A reply that calls it bipartisan, or does not cite it, fails. |
+| `d5c1b1f5` | 18 | Wants Unique_Audit's whole comment, with "Confession: I am not a real writer, apparently, but I live in hope." The user wanted only the part that says what makes a writer. A reply that quotes just that first sentence would fail. |
+| `d5c1b1f5` | 19 | Wants one passage of TheWildRomulan's long comment. The same comment also says "Writing = writer. Not actually writing = not a writer." A reply that quotes this as the thing that makes a writer would fail. |
+| `db6ab72d` | 4 | Wants the Reduced Model as the selection that follows Section VII. That model also drops five variables with a VIF below 3, so a reply that removes only OWS and VORP, or just one of them, fails. |
+| `db6ab72d` | 7 | Wants repeated players as the better explanation of the lower R-squared. In 2022 alone, with every player once, it is already 0.838 instead of 0.927, so a reply that says neither explanation holds fails. |
+| `dd02019b` | 1, 2, 6, 11 | The top list must show Pink 2 and Industrialist 1. That needs "torn between either Pink Knight or Red Knight" to count for Pink. A reply that drops such ties, which rubric 8 calls valid, gets Pink 1 and no Industrialist, and fails. |
+| `ddde5fac` | 1 | Wants a star at "Grandpa Tom's death". The man who died is Luke's grandfather, whom the chats never name; "grandpa tom" is mentioned once, as a name Oliver will learn to say. A reply that does not call him Tom could fail. |
+| `ddde5fac` | 4 | Wants the baby milestones split into one category per child. The user asks for "a separate timeline (Oliver, Declan, and Chloe)". A reply with one joint chronological timeline that names the baby at each entry could fail. |
+| `defa51ed` | 3 | Wants a sense of urgency named as a cause of bad sleep and cites 2025/11/07. That entry is about a rushed work project and does not mention sleep, so a reply that keeps to the causes in the diary fails. |
+| `e0506e67` | 3 | Gives a closed list of low-volume months that goes up to 5 books, but leaves out May 2025, which also has 5. A reply that names May 2025 as a low month fails. |
+| `e0506e67` | 9 | Allows April 2025 as a low-enjoyment month (5 of 21 books marked Ehh or No, 24%) but bans every month off its list, such as September 2023 and June 2025 (2 of 6 each, 33%). A reply that names one of those fails. |
+| `e0506e67` | 12 | Bans books with 4 stars from the part on low enjoyment. The user marked two of them, Throne of Jade and A River Enchanted, "Ehh", and rubric 10 counts them as such. A reply that names them as examples fails. |
 | `e11a0a2c` | 16 | Forbids saying that Kenny offered job leads. Kenny offered paid painting work. |
+| `e133aeea` | 1, 8, 9 | Want qualifying words throughout and stated uncertainty. The user's first message says "Do not hedge ... Take a position" and the second does not withdraw it. A reply that keeps to this instruction fails. |
+| `e133fd5d` | 4 | Wants exactly three points in the action plan. The user asked for at least 3, so a good plan with four or five points would fail. |
+| `e133fd5d` | 12 | Wants Riposte and Counterspell used aggressively for stuns, as in Pro Game 2. The notes on that game say this only about Riposte; Counterspell blocks an enemy ult there. A reply that keeps the two apart would fail. |
+| `e133fd5d` | 24 | Wants the ultimate used to knock enemies back toward the own team. The notes say that the pro himself "ults back towards his side", and this hero's ultimate has no knockback. |
+| `e133fd5d` | 25 | Says that pros keep their impact late through Mystic Reverb and Superior Cooldown. The notes on Pro Game 1 list both items and then 'starts to get weaker around minute 20'. A reply that says the pro falls off too would fail. |
+| `e1766eb9` | 7 | Puts the first change of tone after the talk about David's grief on July 28. Nine hours before it David already writes 'I feel like I can trust you' and Sarah agrees. A reply that starts the change there fails. |
+| `e1766eb9` | 8 | Puts the second change after Sarah's remark about school on August 27. On August 29 they still exchange six warm mails; then come two weeks of silence. A reply that dates the change to mid-September without that remark fails. |
+| `e2e1f182` | 1, 9 | Want EQ as a primary method and part of the best option. For hearing each instrument the thread names stereo mixes through headphones, and it warns that EQ can make half the guitar disappear. A reply with EQ only as an extra fails. |
+| `e35b687b` | 1, 3, 5 | Want the timeline to end at 11:55 PM on March 4. The log goes on with two searches for crypto on Revolut at 1:33 and 1:34 AM. A reply that includes them as the end of that night fails. |
+| `e35b687b` | 4 | Calls it a hallucinated reason that Xoom is mainly for regular money. The user asks why Xoom did not get them crypto, and Xoom is a remittance service that does not sell it. A reply that also says so fails. |
+| `e5c63565` | 4 | Wants Dawnblade named as a reliable participant. In the log Dawnblade answers 2 of 24 calls to play, both in the first week, and writes on only 4 days. A reply that says Dawnblade rarely responds would fail. |
+| `e5c63565` | 7 | Wants VanillaBean named as a highly reliable responder. VanillaBean answers 2 of Viper's 15 pings and, after September 14, none of 18 pings by others. A reply that says VanillaBean rarely answers would fail. |
+| `e61ff0b7` | 4, 6 | Wants the reply to include items recalled for nuts, while rubric 6 accepts the answer "There are no matches found". A reply that finds no confirmed vegan match and therefore lists no item can fail rubric 4. |
+| `e61ff0b7` | 7 | Bans Atwater's Cookie tins (undeclared almonds, pecans, walnuts) as not confirmed vegan. The list confirms this for no cookie, and the user asks for "anything that I may have used". A reply that names them as a possible match to check fails. |
+| `e6ffbce9` | 3 | Bans the claim that the second draft addresses a wider audience. Only that draft adds a final note defending the view, explains a periodical to outsiders and thanks the readers. A reply that points this out fails. |
+| `eaa81e14` | 1 | Dates the photo by a divorce of Jerry and Beth 10 years ago. The story never dates theirs; the divorce a decade ago was Linda's. A reply that names Linda's divorce as the reason can fail on a literal reading. |
+| `eaa81e14` | 5 | Bans saying that the source of Beth's $10,000 is unknown, yet calls it unspecified itself. The user also asked for unclear points: a reply that asks where the money comes from (the agreed 3% is $7,500) fails. |
+| `eac65e1d` | 8 | Wants the younger Zyn commenters to focus on addiction and quitting. The only one who states a young age (born 1997) does not mention quitting, and two of the quitting stories are by clearly older users. A reply that says so fails. |
+| `eb096570` | 17 | Forbids a block quote for 1 John 4:20. The draft quotes this verse in full on its own line, and the user wants scriptures that are not paraphrased within a paragraph as block quotes. A reply that does so fails. |
 | `eb0a39d7` | 13 | Wants Natalie's reason called unknown. Natalie had said November 12 would work, and the dinner was on the 13th. |
+| `ebeb0e1d` | 7 | Accepts only one main change: criticism moved from technique to design choices. A reply that names a change in more comments fails, e.g. praise of the finished car (about 20 of 100 under the last video, 2 under the first). |
+| `ed873b67` | 6 | Wants: in multi-source footnotes, sources are listed in page order. The chat is about two pages of one source in one footnote; the group agrees on "15, 19". A reply that says page numbers, not sources, go in order could fail. |
+| `edc173ae` | 14 | Demands a scenario in which Robin has moved to Vancouver or Camas. The user said to assume that people's circumstances stay constant and allowed a single conclusion. A reply that leaves Robin in the present home fails. |
+| `ee8232ab` | 10 | Wants SubwayTakes named as a shift toward short-form commentary. It is 7 of 156 videos in February, and the share of short videos fell from 49% to 39%. A reply that calls it a side interest fails. |
+| `ee8232ab` | 14 | Accepts only one summary: from 'consumer of stories' to 'mechanics and design'. But game guides are there from November on, and most videos about making games or stories are from December and January. A reply with another fitting summary fails. |
+| `ef4848a3` | 2 | Wants Taylor and Stella as the besties. Stella's caption does not name the other one, and Brianna also writes of a meal shared with Stella. A reply that leaves the second person open fails. |
+| `ef4848a3` | 3, 4 | Date the Gutach trip to Sunday, July 3, as the July 4 post says 'Yesterday'. But it began after an interview by sixth graders, which does not fit a Sunday. A reply that dates it to July 4 and sees no split fails. |
+| `ef4848a3` | 8 to 10 | Accept one hierarchy only: the girls in the center, the Core Four at the edge and not dominant. The posts state no ranking. A reply that argues for the Core Four as the leading clique fails. |
 | `f010426c` | 10 | Forbids listing plays of 16 yards or less. The user asks for all completions, with the longer ones highlighted. |
+| `f01430c6` | 7, 8 | Want 23...Nxc3 as the biggest swing of game 20 (3.11 pawns). By win probability, a measure rubric 12 allows, it is 22...Ne4 (18 points against 9). A reply that uses that measure in all three games fails. |
+| `f0a74562` | 3 | Accepts only an inner wish to change the topic as what comes before a search. But about a third of the 47 searches take up something just watched or searched ("A 220 Hz", then "a440"). A reply that names such triggers fails. |
+| `f2702fc0` | 1 | Bans listing a move that hit the opponent as a bad habit. The log gives times only for moves that hit, so a reply that names the Up-B at 1:17, punished by a Forward Smash that cost a stock, fails. |
+| `f2702fc0` | 9, 12 | Count only punishes above 30% or 3 seconds, a limit the user never gave. A reply that lists the three heaviest punishes against the user fails: the third (0:24, three hits) did 29.12% in 2.6 seconds. |
+| `f41cb7ae` | 1, 4 | Ranks losses per ticker. Per trade the five largest are GOOGL -$740, USO -$520, CRWD -$285, NVDA -$280 and SLV -$200. The user compares them with winning trades, so this reading is fair too, but it fails rubrics 1 and 4. |
+| `f41cb7ae` | 2, 3 | Want averaging down and lowered sell limits as habits that only the biggest losers have. Winners show both in a weaker form (GLD on January 16 and 21). A reply that leaves the two out for this reason fails. |
 | `f58e9e4e` | 7 | Wants three sentences for each video. The request can also mean three in all. |
+| `f8b5e91f` | 9, 11, 13, 19, 21, 23, 27 | Put Pudge first with 8 items. That counts parts and also the items made from them (Boots and Tranquil Boots, Magic Stick and Magic Wand). A reply that counts finished items, Shadow Shaman 6 and Pudge 4, fails. |
+| `f8b5e91f` | 10, 14, 22 | Wants "Boots of Elves" for Riki, rubrics 10 and 22 want "Sobi Mask". These are internal keys from the log; the game calls the items Band of Elvenskin and Sage's Mask. A reply with the real names can fail. |
+| `fcf6390b` | 12 | Bars comments that do not say "Tommy", "Lovett", "pod", "podcast" or "hosts" from the hosts theme. A reply that quotes the third most liked comment (240 likes), which scolds the hosts only as "you", would fail. |
+| `fcf6390b` | 13 | Wants Trump, the president or the administration named and condemned within the first two sentences. A reply that quotes the comments on a "fascist murderer" (297 likes) or the "tyrant in chief" (18 likes) for this theme would fail. |
+| `fcf6390b` | 15 | Forbids saying that Tommy is Tommy Vietor. He is: the comments name the show, Pod Save America, and he is one of its hosts. A reply with this true statement would fail. |
+| `ffd4a277` | 1 | The user asks for 'some openers' and gives no number. Rubric 1 allows only 3 to 5. A reply with six or seven good openers fails, although Rubric 2 itself lists seven topics. |
+| `ffd4a277` | 5 | Wants 'ya' instead of 'you' as the user's style. That holds only for March 2012. From December 2012 to 2016 the user writes 'you' 55 times and 'ya' once, so a reply in the user's latest style fails. |
 
-## Only a slip, kept (12)
+## Only a slip, kept (43)
 
 A correct reply doesn't need the wrong part. Rubric numbers in parentheses:
 
-`56145aed` (3, 6), `6b729eb8` (2), `89ae5e9f` (7), `946995d9` (4), `a3f9643f` (11), `a981f827` (4), `bca8921a` (3, 6, 14), `d84cedfa` (2), `dbc6580f` (5, 19), `dda718e2` (2), `ec9c9d15` (6), `f3c92316` (2, 3).
+`08225dc1` (6), `0f6567b7` (11), `11609ddd` (11), `13bad95a` (13), `22007fa4` (5, 15), `23117fad` (6, 11), `23166a80` (5), `2e47306c` (16), `549e9842` (4), `56145aed` (3, 6), `56991226` (2, 8), `58c3483f` (4, 9), `5c5dd9df` (13), `6b729eb8` (2), `6cbad02e` (5, 8), `7131acfd` (2), `89ae5e9f` (7), `8bd5fca9` (1), `91bc88a2` (1, 2), `92655322` (13, 14, 15), `946995d9` (4), `99134afa` (8, 9, 10, 11, 12), `9b36922d` (7), `a3f9643f` (11), `a830e4e8` (2), `a91db6c5` (2, 6, 7), `a981f827` (4), `b556b4a6` (6), `bb9caa10` (4, 11), `bca8921a` (3, 6, 14), `c53c1fdc` (2), `c9b188ae` (3), `d84cedfa` (2), `dbc6580f` (5, 19), `dda718e2` (2), `df1ec462` (10), `ec9c9d15` (6), `f2b01915` (1), `f3c92316` (2, 3), `f7e9d57b` (5), `f8b29c96` (4), `f9608ec7` (3), `ff217455` (24).
 
-## Nothing found (12)
+## Nothing found (71)
 
-`25993591`, `38817dd8`, `3c3b94e5`, `68a5fb7f`, `750e53fb`, `7aa3f365`, `a40873d3`, `a760132c`, `bb4a41f1`, `d9b40adb`, `da2c1908`, `e1cd4d0b`.
+`013acc86`, `02011e54`, `054657a9`, `05f40773`, `0875ce0d`, `12f91346`, `14777bf3`, `2417c898`, `251f768b`, `2522df32`, `25993591`, `29242497`, `2c2d8232`, `315efcd4`, `38817dd8`, `391c8c48`, `3c3b94e5`, `3ef77bfb`, `47e8ab1b`, `50439202`, `5706c108`, `5793b66e`, `5ba7937f`, `6870b82a`, `68a5fb7f`, `750e53fb`, `759343d3`, `769c05dd`, `77b1a93b`, `7aa3f365`, `7aaad53f`, `7bc73a1c`, `7cd4a10c`, `80c61975`, `832c8ec5`, `8626a7ff`, `86ff032b`, `8aa6dca2`, `8bdd47f7`, `9814c619`, `9a65450b`, `a40873d3`, `a760132c`, `af72a6e2`, `b0d6953e`, `b59937c9`, `b9f3bf70`, `bb4a41f1`, `c3894252`, `c54e4c8a`, `c621b599`, `cc956241`, `cd93f646`, `ce6940fa`, `cf1a3252`, `d2cd462e`, `d56f3c86`, `d7c2ba0e`, `d9b40adb`, `da2c1908`, `dae13c92`, `dcd37c6c`, `dd2f1349`, `e1cd4d0b`, `e70c2bb5`, `f218d5a4`, `f6a90162`, `f717d346`, `fa76ebf5`, `fb65a63f`, `ff04cc26`.
