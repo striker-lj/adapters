@@ -13,7 +13,7 @@
     "agent_setup_timeout_multiplier": null,
     "environment_build_timeout_multiplier": null,
     "debug": false,
-    "n_concurrent_trials": 13,
+    "n_concurrent_trials": 5,
     "quiet": true,
     "retry": {
         "max_retries": 0,
