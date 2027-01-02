@@ -1,8 +1,6 @@
 # Oracle results of the CL-bench Life adapter
 
-The oracle agent on all 397 tasks: 397 rewards of 1, no exceptions. Harbor 0.31.0, Docker, linux/amd64, 2026-12-30.
-
-58 of these tasks were left out of the dataset later, because some of their rubrics are wrong. The other 339 haven't changed since (same checksums).
+The oracle agent on all 339 tasks: 339 rewards of 1, no exceptions. Harbor 0.31.0, Docker, linux/amd64, 2027-01-02 (UTC).
 
 The run used `ORACLE_MODE=true`, so the verifier accepted the reference replies without asking the judge. It shows that the containers, the answer file and the reward file work. It does not show that GPT-5.1 accepts every reference reply, or that every task can be solved.
 
